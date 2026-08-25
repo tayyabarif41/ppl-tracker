@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lift Ledger — 6 Month Program</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="startup-overlay" id="startup-overlay">
+  <div class="startup-card"><div class="startup-spinner"></div>Checking your session…</div>
+</div>
+
+<div class="auth-overlay" id="auth-overlay">
+  <div class="auth-shell">
+    <section class="auth-visual" aria-label="Lift Ledger training program">
+      <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=85" alt="Athlete training with weights in a modern gym">
+      <div class="visual-shade"></div>
+      <div class="visual-content">
+        <div class="brand-mark">LL</div>
+        <p class="visual-kicker">Train with intention</p>
+        <h1>Build the<br><em>habit.</em></h1>
+        <p class="visual-copy">One simple log for every rep, session, and small win.</p>
+        <div class="visual-stats"><span><strong>26</strong> weeks</span><span><strong>5</strong> days / week</span></div>
+      </div>
+    </section>
+    <section class="auth-card">
+      <div class="auth-card-head"><p class="auth-kicker">Welcome back</p><h2>Lift Ledger</h2></div>
+      <p class="auth-intro">Your training floor is ready. Sign in to pick up where you left off.</p>
+      <label for="auth-email">Email address</label>
+      <input type="email" id="auth-email" placeholder="you@example.com" autocomplete="email">
+      <label for="auth-password">Password</label>
+      <input type="password" id="auth-password" placeholder="6+ characters" autocomplete="current-password">
+      <div class="auth-btns">
+        <button class="auth-btn" id="btn-create" onclick="handleCreate()"><span class="btn-label">Create account</span><span class="spinner"></span></button>
+        <button class="auth-btn primary" id="btn-signin" onclick="handleSignIn()"><span class="btn-label">Sign in <span aria-hidden="true">→</span></span><span class="spinner"></span></button>
+      </div>
+      <div class="auth-msg" id="auth-msg" role="alert"></div>
+      <p class="auth-note">Your progress is securely synced across your devices.</p>
+    </section>
+  </div>
+</div>
+
+<div id="app-root" class="app-hidden">
+<header>
+  <div class="wrap">
+    <div class="app-topbar">
+      <a class="app-brand" href="#top" aria-label="Lift Ledger home"><span>LL</span><strong>Lift Ledger</strong></a>
+      <button class="signout-btn" onclick="handleSignOut()"><span aria-hidden="true">↪</span> Sign out</button>
+    </div>
+    <div class="hero-copy" id="top">
+      <p class="eyebrow">Your training dashboard · 6 month program</p>
+      <h1><span class="p1">Push</span> <i>·</i> <span class="p2">Pull</span> <i>·</i> <span class="p3">Legs</span></h1>
+      <p class="sub">Consistency compounds. Log today's work and keep building.</p>
+    </div>
+  </div>
+</header>
+<div class="wrap">
+  <div class="app-error" id="app-error" role="alert"></div>
+  <div class="dashboard-intro"><div><span class="status-dot"></span><span>Program in progress</span></div><strong>Make today count.</strong></div>
+  <div class="week-strip">
+    <div class="day-chip" data-k="push"><div class="dow">Mon</div><div class="kind">Push</div></div>
+    <div class="day-chip" data-k="pull"><div class="dow">Tue</div><div class="kind">Pull</div></div>
+    <div class="day-chip" data-k="legs"><div class="dow">Wed</div><div class="kind">Legs</div></div>
+    <div class="day-chip" data-k="push"><div class="dow">Thu</div><div class="kind">Push</div></div>
+    <div class="day-chip" data-k="pull"><div class="dow">Fri</div><div class="kind">Pull</div></div>
+  </div>
+  <div class="section-label">The Lifts</div>
+  <div class="tabs">
+    <button class="tab active" data-k="push" onclick="showTab('push')">Push</button>
+    <button class="tab" data-k="pull" onclick="showTab('pull')">Pull</button>
+    <button class="tab" data-k="legs" onclick="showTab('legs')">Legs</button>
+  </div>
+  <div class="day-panel active" id="panel-push">
+    <table class="ex"><tr><th>Exercise</th><th>Sets × Reps</th><th class="video-heading">Video</th></tr>
+      <tr><td>Bench Press</td><td class="sets">4 × 6–10</td><td class="video-cell"><a class="video-link" href="https://www.youtube.com/results?search_query=bench+press+proper+form" target="_blank" rel="noopener" aria-label="Watch Bench Press form video" title="Watch Bench Press form video">▶</a></td></tr><tr><td>Overhead Press</td><td class="sets">3 × 8–10</td><td class="video-cell"><a class="video-link" href="https://www.youtube.com/results?search_query=overhead+press+proper+form" target="_blank" rel="noopener" aria-label="Watch Overhead Press form video" title="Watch Overhead Press form video">▶</a></td></tr><tr><td>Incline Dumbbell Press</td><td class="sets">3 × 10–12</td><td class="video-cell"><a class="video-link" href="https://www.youtube.com/results?search_query=incline+dumbbell+press+proper+form" target="_blank" rel="noopener" aria-label="Watch Incline Dumbbell Press form video" title="Watch Incline Dumbbell Press form video">▶</a></td></tr><tr><td>Lateral Raises</td><td class="sets">3 × 12–15</td><td class="video-cell"><a class="video-link" href="https://www.youtube.com/results?search_query=lateral+raise+proper+form" target="_blank" rel="noopener" aria-label="Watch Lateral Raises form video" title="Watch Lateral Raises form video">▶</a></td></tr><tr><td>Triceps Pushdown</td><td class="sets">3 × 12–15</td><td class="video-cell"><a class="video-link" href="https://www.youtube.com/results?search_query=triceps+pushdown+proper+form" target="_blank" rel="noopener" aria-label="Watch Triceps Pushdown form video" title="Watch Triceps Pushdown form video">▶</a></td></tr>
+    </table>
+  </div>
+  <div class="day-panel" id="panel-pull">
+    <table class="ex"><tr><th>Exercise</th><th>Sets × Reps</th><th class="video-heading">Video</th></tr>
+      <tr><td>Deadlift</td><td class="sets">3 × 5–8</td><td class="video-cell"><a class="video-link" href="https://www.youtube.com/results?search_query=deadlift+proper+form" target="_blank" rel="noopener" aria-label="Watch Deadlift form video" title="Watch Deadlift form video">▶</a></td></tr><tr><td>Barbell / DB Row</td><td class="sets">4 × 8–10</td><td class="video-cell"><a class="video-link" href="https://www.youtube.com/results?search_query=barbell+dumbbell+row+proper+form" target="_blank" rel="noopener" aria-label="Watch Barbell or Dumbbell Row form video" title="Watch Barbell or Dumbbell Row form video">▶</a></td></tr><tr><td>Pull-ups / Lat Pulldown</td><td class="sets">3 × 8–12</td><td class="video-cell"><a class="video-link" href="https://www.youtube.com/results?search_query=pull+up+lat+pulldown+proper+form" target="_blank" rel="noopener" aria-label="Watch Pull-ups or Lat Pulldown form video" title="Watch Pull-ups or Lat Pulldown form video">▶</a></td></tr><tr><td>Face Pulls</td><td class="sets">3 × 15</td><td class="video-cell"><a class="video-link" href="https://www.youtube.com/results?search_query=face+pull+proper+form" target="_blank" rel="noopener" aria-label="Watch Face Pulls form video" title="Watch Face Pulls form video">▶</a></td></tr><tr><td>Barbell / DB Curl</td><td class="sets">3 × 10–12</td><td class="video-cell"><a class="video-link" href="https://www.youtube.com/results?search_query=barbell+dumbbell+bicep+curl+proper+form" target="_blank" rel="noopener" aria-label="Watch Barbell or Dumbbell Curl form video" title="Watch Barbell or Dumbbell Curl form video">▶</a></td></tr>
+    </table>
+  </div>
+  <div class="day-panel" id="panel-legs">
+    <table class="ex"><tr><th>Exercise</th><th>Sets × Reps</th><th class="video-heading">Video</th></tr>
+      <tr><td>Squat</td><td class="sets">4 × 6–10</td><td class="video-cell"><a class="video-link" href="https://www.youtube.com/results?search_query=barbell+squat+proper+form" target="_blank" rel="noopener" aria-label="Watch Squat form video" title="Watch Squat form video">▶</a></td></tr><tr><td>Romanian Deadlift</td><td class="sets">3 × 8–10</td><td class="video-cell"><a class="video-link" href="https://www.youtube.com/results?search_query=romanian+deadlift+proper+form" target="_blank" rel="noopener" aria-label="Watch Romanian Deadlift form video" title="Watch Romanian Deadlift form video">▶</a></td></tr><tr><td>Leg Press</td><td class="sets">3 × 10–12</td><td class="video-cell"><a class="video-link" href="https://www.youtube.com/results?search_query=leg+press+proper+form" target="_blank" rel="noopener" aria-label="Watch Leg Press form video" title="Watch Leg Press form video">▶</a></td></tr><tr><td>Leg Curl</td><td class="sets">3 × 12</td><td class="video-cell"><a class="video-link" href="https://www.youtube.com/results?search_query=leg+curl+proper+form" target="_blank" rel="noopener" aria-label="Watch Leg Curl form video" title="Watch Leg Curl form video">▶</a></td></tr><tr><td>Calf Raises</td><td class="sets">4 × 15</td><td class="video-cell"><a class="video-link" href="https://www.youtube.com/results?search_query=standing+calf+raise+proper+form" target="_blank" rel="noopener" aria-label="Watch Calf Raises form video" title="Watch Calf Raises form video">▶</a></td></tr>
+    </table>
+  </div>
+  <div class="section-label">Rules</div>
+  <ul class="rules"><li>Same exercises every week — add weight or reps once it feels easy.</li><li>Warm up 5 min, then 1–2 light sets before your heaviest lift of the day.</li><li>Miss a day? Don't reshuffle — pick up at the next scheduled day.</li></ul>
+  <div class="section-label">Log — Next 26 Weeks</div>
+  <div class="stats" id="stats"><div class="stat"><div class="num" id="stat-total">0</div><div class="lbl">Sessions Logged</div></div><div class="stat"><div class="num" id="stat-pct">0%</div><div class="lbl">Program Complete</div></div><div class="stat"><div class="num" id="stat-streak">0</div><div class="lbl">Current Streak</div></div></div>
+  <div class="log-header-row"><span>Week</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div>
+  <div class="log-list" id="log-list"><div class="loading">Loading log…</div></div>
+  <div class="legend"><div class="item"><span class="dot push"></span>Push</div><div class="item"><span class="dot pull"></span>Pull</div><div class="item"><span class="dot legs"></span>Legs</div></div>
+</div>
+<footer>Tap a plate to mark a session done. Saved automatically to your account.</footer>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

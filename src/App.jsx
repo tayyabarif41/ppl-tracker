@@ -149,19 +149,34 @@ function AuthScreen({ onError }) {
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+
   const submit = async (event) => {
     event.preventDefault();
     setError("");
+
     if (!email || !password) {
       setError("Enter both your email and password.");
       return;
     }
+
     setBusy(true);
+
     try {
       await authPersistence;
-      if (mode === "create")
-        await createUserWithEmailAndPassword(auth, email, password);
-      else await signInWithEmailAndPassword(auth, email, password);
+
+      if (mode === "create") {
+        await createUserWithEmailAndPassword(
+          auth,
+          email,
+          password,
+        );
+      } else {
+        await signInWithEmailAndPassword(
+          auth,
+          email,
+          password,
+        );
+      }
     } catch (authError) {
       setError(messageFor(authError));
       onError?.(authError);
@@ -169,135 +184,301 @@ function AuthScreen({ onError }) {
       setBusy(false);
     }
   };
+
+  const isCreate = mode === "create";
+
   return (
     <Box className="auth-page">
-      <Container size="lg" className="auth-container">
-        <SimpleGrid
-          cols={{ base: 1, sm: 2 }}
-          spacing={0}
-          className="auth-shell"
-        >
+      <Container
+        size="lg"
+        className="auth-container"
+      >
+        <Box className="auth-shell">
+          {/* Desktop visual / mobile compact header */}
           <Box className="auth-visual">
             <Image
-              src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=85"
+              src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1400&q=85"
               alt="Athlete training with weights in a modern gym"
-              h="100%"
-              fit="cover"
+              className="auth-visual-image"
             />
+
             <Box className="auth-visual-overlay" />
-            <Stack className="auth-visual-copy" justify="flex-end">
-              <Badge variant="outline" color="yellow" size="sm">
+
+            <Box className="auth-mobile-brand">
+              <ThemeIcon
+                variant="outline"
+                color="yellow"
+                size={42}
+                radius="md"
+              >
+                <Text
+                  size="sm"
+                  fw={900}
+                >
+                  LL
+                </Text>
+              </ThemeIcon>
+
+              <Box>
+                <Text
+                  fw={800}
+                  tt="uppercase"
+                  lts={1.5}
+                >
+                  Lift Ledger
+                </Text>
+
+                <Text
+                  size="xs"
+                  c="gray.5"
+                >
+                  Train with intention
+                </Text>
+              </Box>
+            </Box>
+
+            <Stack
+              className="auth-visual-copy"
+              justify="flex-end"
+            >
+              <Badge
+                variant="outline"
+                color="yellow"
+                size="sm"
+                w="fit-content"
+              >
                 TRAIN WITH INTENTION
               </Badge>
+
               <Title order={1}>
                 Build the
                 <br />
-                <Text span c="yellow.4">
+                <Text
+                  span
+                  c="yellow.4"
+                >
                   habit.
                 </Text>
               </Title>
-              <Text maw={300} c="gray.3">
-                One simple log for every rep, session, and small win.
+
+              <Text
+                maw={330}
+                c="gray.3"
+              >
+                One simple log for every rep, session,
+                and small win.
               </Text>
-              <Group gap="xl" className="visual-stats">
+
+              <Group
+                gap="xl"
+                className="visual-stats"
+              >
                 <Box>
-                  <Text fw={700} size="xl">
+                  <Text
+                    fw={800}
+                    size="xl"
+                  >
                     26
                   </Text>
-                  <Text size="xs" tt="uppercase" c="gray.5">
+
+                  <Text
+                    size="xs"
+                    tt="uppercase"
+                    c="gray.5"
+                  >
                     weeks
                   </Text>
                 </Box>
+
                 <Box>
-                  <Text fw={700} size="xl">
+                  <Text
+                    fw={800}
+                    size="xl"
+                  >
                     5
                   </Text>
-                  <Text size="xs" tt="uppercase" c="gray.5">
+
+                  <Text
+                    size="xs"
+                    tt="uppercase"
+                    c="gray.5"
+                  >
                     days / week
                   </Text>
                 </Box>
               </Group>
             </Stack>
           </Box>
-          <Paper className="auth-form" radius={0}>
-            <Stack gap="lg">
+
+          {/* Login form */}
+          <Paper
+            className="auth-form"
+            radius={0}
+          >
+            <Stack
+              gap="xl"
+              className="auth-form-inner"
+            >
               <Box>
-                <Text size="xs" tt="uppercase" fw={700} c="dimmed" lts={1.5}>
-                  Welcome back
+                <Text
+                  size="xs"
+                  tt="uppercase"
+                  fw={800}
+                  c="dimmed"
+                  lts={1.5}
+                >
+                  {isCreate
+                    ? "Start training"
+                    : "Welcome back"}
                 </Text>
-                <Title order={2} mt={6}>
-                  Lift Ledger
+
+                <Title
+                  order={2}
+                  mt={6}
+                >
+                  {isCreate
+                    ? "Create your account"
+                    : "Ready to train?"}
                 </Title>
+
+                <Text
+                  c="dimmed"
+                  size="sm"
+                  mt="xs"
+                >
+                  {isCreate
+                    ? "Set up your account and start tracking your progress."
+                    : "Sign in to pick up where you left off."}
+                </Text>
               </Box>
-              <Text c="dimmed" size="sm">
-                Your training floor is ready. Sign in to pick up where you left
-                off.
-              </Text>
+
               <form onSubmit={submit}>
                 <Stack gap="md">
                   <TextInput
                     label="Email address"
                     placeholder="you@example.com"
                     value={email}
-                    onChange={(event) => setEmail(event.currentTarget.value)}
+                    onChange={(event) =>
+                      setEmail(
+                        event.currentTarget.value,
+                      )
+                    }
                     autoComplete="email"
+                    size="md"
+                    radius="md"
                     required
                   />
+
                   <PasswordInput
                     label="Password"
-                    placeholder="6+ characters"
-                    value={password}
-                    onChange={(event) => setPassword(event.currentTarget.value)}
-                    autoComplete={
-                      mode === "create" ? "new-password" : "current-password"
+                    placeholder={
+                      isCreate
+                        ? "At least 6 characters"
+                        : "Your password"
                     }
+                    value={password}
+                    onChange={(event) =>
+                      setPassword(
+                        event.currentTarget.value,
+                      )
+                    }
+                    autoComplete={
+                      isCreate
+                        ? "new-password"
+                        : "current-password"
+                    }
+                    size="md"
+                    radius="md"
                     required
                   />
+
                   <Button
                     type="submit"
                     fullWidth
                     color="yellow"
                     c="dark"
+                    size="md"
+                    radius="md"
                     loading={busy}
-                    rightSection={!busy && <IconArrowRight size={17} />}
+                    rightSection={
+                      !busy && (
+                        <IconArrowRight
+                          size={17}
+                        />
+                      )
+                    }
                   >
-                    {mode === "create" ? "Create account" : "Sign in"}
+                    {isCreate
+                      ? "Create account"
+                      : "Sign in"}
                   </Button>
                 </Stack>
               </form>
+
               {error && (
                 <Alert
                   color="red"
                   variant="light"
-                  title="Could not sign you in"
+                  radius="md"
+                  title="Something went wrong"
                 >
                   {error}
                 </Alert>
               )}
-              <Divider label="or" labelPosition="center" />
+
+              <Divider
+                label="or"
+                labelPosition="center"
+              />
+
               <Button
                 variant="subtle"
                 color="gray"
+                size="md"
+                radius="md"
                 onClick={() => {
-                  setMode(mode === "create" ? "signin" : "create");
+                  setMode(
+                    isCreate
+                      ? "signin"
+                      : "create",
+                  );
                   setError("");
                 }}
               >
-                {mode === "create"
+                {isCreate
                   ? "Already have an account? Sign in"
                   : "New here? Create an account"}
               </Button>
-              <Group gap="xs" c="dimmed" justify="center">
-                <IconShieldCheck size={15} />
-                <Text size="xs">Securely synced across your devices</Text>
+
+              <Group
+                gap="xs"
+                c="dimmed"
+                justify="center"
+                wrap="nowrap"
+              >
+                <IconShieldCheck
+                  size={15}
+                  style={{
+                    flexShrink: 0,
+                  }}
+                />
+
+                <Text
+                  size="xs"
+                  ta="center"
+                >
+                  Securely synced across your devices
+                </Text>
               </Group>
             </Stack>
           </Paper>
-        </SimpleGrid>
+        </Box>
       </Container>
     </Box>
   );
 }
+
+
 function ExerciseTable({ kind }) {
   return (
     <Table verticalSpacing="md" highlightOnHover className="exercise-table">

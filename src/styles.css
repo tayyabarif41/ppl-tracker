@@ -1,100 +1,827 @@
-.dashboard .mantine-Tabs-list { background: #f4f3e8; border-radius: 8px; padding: 4px; gap: 4px; }
-.dashboard .mantine-Tabs-tab { color: #101512; border: 0; border-radius: 5px; font-weight: 700; }
-.dashboard .mantine-Tabs-tab[data-active] { background: #101512; color: #ffe82f; border-color: #101512; }
-:root { font-family: Inter, ui-sans-serif, system-ui, sans-serif; color: #f0f1eb; background: #0d100f; font-synthesis: none; }
-* { box-sizing: border-box; }
-body { margin: 0; min-width: 320px; background: #0d100f; }
-button, input { font: inherit; }
-.loading-screen { min-height: 100vh; background: radial-gradient(circle at 50% 0%, #292a2d, #15161a 52%); }
-.fatal-alert { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(420px, calc(100% - 32px)); }
-.profile-page { min-height: 100vh; padding: clamp(24px, 6vw, 72px) 0; background: #15161a; }
-.profile-card { background: #1d1e23; border-color: #34353c; box-shadow: 0 24px 70px rgba(0,0,0,.3); }
-.profile-card .mantine-NumberInput-input, .profile-card .mantine-Select-input, .profile-card .mantine-TextInput-input { background: #24252b; border-color: #34353c; color: #eceae4; }
-.profile-card .mantine-NumberInput-input:focus, .profile-card .mantine-Select-input:focus, .profile-card .mantine-TextInput-input:focus { border-color: #ffe82f; }
-.auth-page { min-height: 100vh; padding: clamp(16px, 5vw, 56px); display: flex; align-items: center; background: radial-gradient(circle at 12% 10%, rgba(255, 255, 255, .06), transparent 28%), #15161a; }
-.auth-container { width: 100%; }
-.auth-shell { min-height: min(700px, calc(100vh - 112px)); overflow: hidden; border: 1px solid #343936; border-radius: 18px; box-shadow: 0 24px 90px rgba(0, 0, 0, .42); background: #191d1c; }
-.auth-visual { position: relative; min-height: 620px; overflow: hidden; }
-.auth-visual-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 13, 12, .05) 20%, rgba(10, 13, 12, .92) 100%); }
-.auth-visual-copy { position: absolute; inset: 0; padding: clamp(24px, 5vw, 58px); }
-.auth-visual-copy h1 { font-size: clamp(50px, 6vw, 80px); line-height: .92; letter-spacing: -.04em; }
-.visual-stats { border-top: 1px solid rgba(255, 255, 255, .24); padding-top: 18px; }
-.auth-form { padding: clamp(28px, 6vw, 72px); display: flex; align-items: center; }
-.auth-form > .mantine-Stack-root { width: 100%; }
-.dashboard { min-height: 100vh; background: #0d100f; }
-.dashboard .mantine-AppShell-header { background: rgba(16, 19, 19, .9); border-bottom-color: #2e3531; backdrop-filter: blur(14px); }
-.dashboard .mantine-Container-root { width: min(100% - 40px, 1040px); }
-.dashboard-hero { padding: clamp(48px, 8vw, 82px) 0; background: linear-gradient(130deg, #292a2d, #1d1e23 62%, #15161a); border-bottom: 1px solid #34353c; }
-.dashboard-hero h1 { font-size: clamp(46px, 8vw, 82px); letter-spacing: -.04em; line-height: .95; }
-.dashboard .mantine-AppShell-main { background: #0d100f; }
-.day-card { background: #171b18; border-color: #303833; transition: transform .16s ease, border-color .16s ease; }
-.day-card:hover { transform: translateY(-2px); border-color: #68735f; }
-.today-card { border-color: #d1e45b; box-shadow: 0 0 0 1px rgba(209, 228, 91, .2), 0 10px 30px rgba(0, 0, 0, .14); }
-.table-card, .log-card, .stat-card { background: #171b18; border-color: #303833; box-shadow: 0 10px 30px rgba(0, 0, 0, .14); }
-.exercise-table th { color: #8e9991; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; }
-.exercise-table td { border-color: #2a312d; }
-.log-grid { overflow-x: auto; min-width: 520px; }
-.log-grid-header, .log-grid-row { display: grid; grid-template-columns: 94px repeat(5, minmax(48px, 1fr)); gap: 6px; align-items: center; }
-.log-grid-header { padding: 0 8px 10px; }
-.log-grid-row { padding: 7px 8px; border-radius: 8px; }
-.log-grid-row.current { background: rgba(255, 255, 255, .08); }
-.log-dot { width: 30px; height: 30px; min-width: 30px; padding: 0; border-radius: 6px; }
-.log-dot:disabled { opacity: .3; cursor: not-allowed; }
-.today-action { margin-top: 12px; }
-@media (max-width: 700px) {
-  .auth-page { padding: 0; align-items: stretch; }
-  .auth-shell { min-height: 100vh; border: 0; border-radius: 0; }
-  .auth-visual { min-height: 260px; height: 35vh; }
-  .auth-visual-copy { padding: 24px; }
-  .auth-visual-copy h1 { font-size: 46px; }
-  .auth-visual-copy > :not(h1) { display: none; }
-  .auth-form { min-height: 65vh; padding: 32px 24px; align-items: flex-start; }
-  .dashboard .mantine-Container-root { width: min(100% - 28px, 1040px); }
-  .dashboard-hero { padding: 40px 0 48px; }
-  .dashboard-hero h1 { font-size: 48px; }
-  .log-grid { min-width: 0; width: 100%; }
-  .log-grid-header, .log-grid-row { grid-template-columns: 42px repeat(5, minmax(0, 1fr)); gap: 2px; }
-  .log-grid-header { padding: 0 0 8px; }
-  .log-grid-row { padding: 6px 0; }
-  .log-dot { width: 26px; height: 26px; min-width: 26px; }
+/* =========================================================
+   GLOBAL
+   ========================================================= */
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+
+  color: #f4f3e8;
+  background: #0d100f;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --ll-yellow: #ffe82f;
+  --ll-green: #101512;
+  --ll-green-2: #151c18;
+  --ll-green-3: #1c251f;
+  --ll-black: #0d100f;
+  --ll-white: #f4f3e8;
+  --ll-muted: #9da69d;
+  --ll-border: rgba(255, 255, 255, 0.11);
 }
 
-/* Reference palette: bright training yellow, deep green-black, warm white, and gray. */
-:root { color: #f4f3e8; background: #ffe82f; }
-body, .dashboard, .dashboard .mantine-AppShell-main { background: #ffe82f; color: #f4f3e8; }
-.dashboard .mantine-AppShell-header { background: #101512; border-bottom-color: rgba(255,255,255,.12); }
-.dashboard-hero { background: linear-gradient(135deg, #121a15 0%, #0f1512 62%, #172018 100%); border-bottom-color: rgba(255,232,47,.35); }
-.dashboard-hero h1 { color: #f4f3e8; }
-.dashboard-hero h1 .mantine-Text-root { color: #ffe82f !important; }
-.dashboard .mantine-Text-root { color: inherit; }
-.day-card, .table-card, .log-card, .stat-card { background: #101512; border-color: rgba(255,255,255,.11); box-shadow: 0 12px 30px rgba(35,29,0,.16); }
-.day-card:hover { border-color: #ffe82f; }
-.today-card { border-color: #ffe82f; box-shadow: 0 0 0 2px rgba(255,232,47,.25), 0 12px 30px rgba(35,29,0,.2); }
-.dashboard .mantine-Badge-root[data-variant="light"] { background: rgba(255,232,47,.16); color: #ffe82f; border: 1px solid rgba(255,232,47,.35); }
-.dashboard .mantine-Tabs-list::before { border-color: rgba(255,255,255,.16); }
-.exercise-table th { color: #9da69d; background: #1c251f; }
-.exercise-table td { border-color: rgba(255,255,255,.1); }
-.log-grid-row.current { background: rgba(255,232,47,.12); }
-.auth-page { background: #ffe82f; }
-.auth-shell { background: #101512; border-color: rgba(16,21,18,.25); box-shadow: 0 24px 80px rgba(35,29,0,.28); }
-.auth-visual-overlay { background: linear-gradient(180deg, rgba(10,11,12,.08) 20%, rgba(10,11,12,.88) 100%); }
-.auth-form { background: #101512; }
-.auth-form .mantine-Text-root, .auth-form .mantine-Title-root { color: #f4f3e8; }
-.auth-form .mantine-Text-root[data-c="dimmed"] { color: #9da69d !important; }
-.auth-form .mantine-TextInput-input, .auth-form .mantine-PasswordInput-input { background: #1c251f; border-color: rgba(255,255,255,.14); color: #f4f3e8; }
-.auth-form .mantine-TextInput-input:focus, .auth-form .mantine-PasswordInput-input:focus { border-color: #ffe82f; }
-.auth-form .mantine-Button-root[data-variant="subtle"] { color: #ffe82f; }
-.auth-form .mantine-Divider-label { color: #9da69d; }
-.black-label { color: #000000 !important; }
-.black-alert, .black-alert .mantine-Alert-title, .black-alert .mantine-Alert-message { color: #000000 !important; }
+* {
+  box-sizing: border-box;
+}
 
-/* Yellow surfaces always use black text for contrast. */
+html {
+  background: #0d100f;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #0d100f;
+  color: #f4f3e8;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+
+/* =========================================================
+   LOADING / ERRORS
+   ========================================================= */
+
+.loading-screen {
+  min-height: 100dvh;
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      #292a2d 0%,
+      #15161a 52%,
+      #0d100f 100%
+    );
+}
+
+.fatal-alert {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(420px, calc(100% - 32px));
+  z-index: 1000;
+}
+
+
+/* =========================================================
+   PROFILE
+   ========================================================= */
+
+.profile-page {
+  min-height: 100dvh;
+  padding: clamp(24px, 6vw, 72px) 0;
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      #202522 0%,
+      #151a17 40%,
+      #0d100f 100%
+    );
+}
+
+.profile-card {
+  background: #151c18;
+  border-color: #303833;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.3);
+}
+
+.profile-card .mantine-NumberInput-input,
+.profile-card .mantine-Select-input,
+.profile-card .mantine-TextInput-input {
+  background: #1c251f;
+  border-color: #343d37;
+  color: #f4f3e8;
+}
+
+.profile-card .mantine-NumberInput-input:focus,
+.profile-card .mantine-Select-input:focus,
+.profile-card .mantine-TextInput-input:focus {
+  border-color: var(--ll-yellow);
+}
+
+.profile-card .mantine-InputWrapper-label {
+  color: #f4f3e8;
+}
+
+.profile-card .mantine-InputWrapper-description {
+  color: var(--ll-muted);
+}
+
+
+/* =========================================================
+   AUTH / LOGIN
+   ========================================================= */
+
+.auth-page {
+  min-height: 100dvh;
+  padding: clamp(16px, 5vw, 56px);
+  display: flex;
+  align-items: center;
+  background:
+    radial-gradient(
+      circle at 10% 0%,
+      rgba(255, 232, 47, 0.12),
+      transparent 28%
+    ),
+    #ffe82f;
+}
+
+.auth-container {
+  width: 100%;
+}
+
+.auth-shell {
+  width: 100%;
+  max-width: 1050px;
+  min-height: min(700px, calc(100dvh - 112px));
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.05fr)
+    minmax(400px, 0.95fr);
+
+  overflow: hidden;
+
+  border: 1px solid rgba(16, 21, 18, 0.25);
+  border-radius: 22px;
+
+  background: var(--ll-green);
+
+  box-shadow:
+    0 30px 80px rgba(35, 29, 0, 0.3);
+}
+
+
+/* ---------- Auth image ---------- */
+
+.auth-visual {
+  position: relative;
+  min-height: 680px;
+  overflow: hidden;
+  background: #111;
+}
+
+.auth-visual-image {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+.auth-visual-overlay {
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(10, 13, 12, 0.08) 15%,
+      rgba(10, 13, 12, 0.28) 40%,
+      rgba(10, 13, 12, 0.94) 100%
+    );
+}
+
+.auth-visual-copy {
+  position: absolute;
+  z-index: 2;
+
+  inset: auto 48px 48px 48px;
+}
+
+.auth-visual-copy h1 {
+  margin: 0;
+
+  font-size: clamp(50px, 6vw, 80px);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+
+  color: #f4f3e8;
+}
+
+.auth-visual-copy .mantine-Badge-root {
+  width: fit-content;
+}
+
+.visual-stats {
+  border-top: 1px solid rgba(255, 255, 255, 0.24);
+  padding-top: 18px;
+}
+
+
+/* ---------- Mobile brand ---------- */
+
+.auth-mobile-brand {
+  display: none;
+}
+
+
+/* ---------- Auth form ---------- */
+
+.auth-form {
+  background: var(--ll-green);
+  color: var(--ll-white);
+
+  display: flex;
+  align-items: center;
+}
+
+.auth-form-inner {
+  width: 100%;
+  max-width: 410px;
+
+  margin: 0 auto;
+
+  padding: 56px 48px;
+}
+
+.auth-form .mantine-Text-root,
+.auth-form .mantine-Title-root {
+  color: var(--ll-white);
+}
+
+.auth-form .mantine-Text-root[data-c="dimmed"] {
+  color: var(--ll-muted) !important;
+}
+
+.auth-form .mantine-TextInput-input,
+.auth-form .mantine-PasswordInput-input {
+  background: var(--ll-green-3);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: var(--ll-white);
+}
+
+.auth-form .mantine-TextInput-input::placeholder,
+.auth-form .mantine-PasswordInput-input::placeholder {
+  color: #6f7972;
+}
+
+.auth-form .mantine-TextInput-input:focus,
+.auth-form .mantine-PasswordInput-input:focus {
+  border-color: var(--ll-yellow);
+  box-shadow: 0 0 0 1px rgba(255, 232, 47, 0.15);
+}
+
+.auth-form .mantine-InputWrapper-label {
+  color: var(--ll-white);
+}
+
+.auth-form .mantine-Divider-root {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.auth-form .mantine-Divider-label {
+  color: var(--ll-muted);
+}
+
+.auth-form .mantine-Button-root[data-variant="subtle"] {
+  color: var(--ll-yellow);
+}
+
+
+/* =========================================================
+   DASHBOARD
+   ========================================================= */
+
+.dashboard {
+  min-height: 100dvh;
+  background: var(--ll-black);
+}
+
+.dashboard .mantine-AppShell-main {
+  background: var(--ll-black);
+  color: var(--ll-white);
+}
+
+.dashboard .mantine-AppShell-header {
+  background: rgba(16, 21, 18, 0.92);
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.dashboard .mantine-Container-root {
+  width: min(100% - 40px, 1040px);
+}
+
+
+/* ---------- Hero ---------- */
+
+.dashboard-hero {
+  padding: clamp(48px, 8vw, 82px) 0;
+
+  background:
+    linear-gradient(
+      135deg,
+      #121a15 0%,
+      #0f1512 62%,
+      #172018 100%
+    );
+
+  border-bottom: 1px solid rgba(255, 232, 47, 0.35);
+}
+
+.dashboard-hero h1 {
+  margin: 0;
+
+  font-size: clamp(46px, 8vw, 82px);
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+
+  color: var(--ll-white);
+}
+
+.dashboard-hero h1 .mantine-Text-root {
+  color: var(--ll-yellow) !important;
+}
+
+
+/* ---------- General dashboard text ---------- */
+
+.dashboard .mantine-Text-root {
+  color: inherit;
+}
+
+.dashboard .mantine-Text-root[data-c="dimmed"] {
+  color: var(--ll-muted) !important;
+}
+
+
+/* ---------- Cards ---------- */
+
+.day-card,
+.table-card,
+.log-card,
+.stat-card {
+  background: var(--ll-green);
+  border-color: var(--ll-border);
+
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.16);
+
+  transition:
+    transform 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.day-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--ll-yellow);
+
+  box-shadow:
+    0 16px 36px rgba(0, 0, 0, 0.22);
+}
+
+.today-card {
+  border-color: var(--ll-yellow);
+
+  box-shadow:
+    0 0 0 2px rgba(255, 232, 47, 0.2),
+    0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+
+/* ---------- Program badge ---------- */
+
+.dashboard .mantine-Badge-root[data-variant="light"] {
+  background: rgba(255, 232, 47, 0.16);
+  color: var(--ll-yellow);
+  border: 1px solid rgba(255, 232, 47, 0.35);
+}
+
+
+/* =========================================================
+   TABS
+   ========================================================= */
+
+.dashboard .mantine-Tabs-list {
+  background: #f4f3e8;
+  border-radius: 8px;
+  padding: 4px;
+  gap: 4px;
+}
+
+.dashboard .mantine-Tabs-list::before {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.dashboard .mantine-Tabs-tab {
+  color: #101512;
+  border: 0;
+  border-radius: 5px;
+  font-weight: 700;
+
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.dashboard .mantine-Tabs-tab:hover {
+  background: rgba(16, 21, 18, 0.08);
+}
+
+.dashboard .mantine-Tabs-tab[data-active] {
+  background: #101512;
+  color: #ffe82f;
+  border-color: #101512;
+}
+
+
+/* =========================================================
+   EXERCISE TABLE
+   ========================================================= */
+
+.exercise-table th {
+  color: #9da69d;
+  background: #1c251f;
+
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.exercise-table td {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.exercise-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+
+/* =========================================================
+   TRAINING LOG
+   ========================================================= */
+
+.log-grid {
+  overflow-x: auto;
+  min-width: 520px;
+}
+
+.log-grid-header,
+.log-grid-row {
+  display: grid;
+
+  grid-template-columns:
+    94px
+    repeat(5, minmax(48px, 1fr));
+
+  gap: 6px;
+  align-items: center;
+}
+
+.log-grid-header {
+  padding: 0 8px 10px;
+}
+
+.log-grid-row {
+  padding: 7px 8px;
+  border-radius: 8px;
+}
+
+.log-grid-row.current {
+  background: rgba(255, 232, 47, 0.12);
+}
+
+.log-dot {
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+
+  padding: 0;
+  border-radius: 6px;
+}
+
+.log-dot:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+
+/* =========================================================
+   TODAY BUTTON
+   ========================================================= */
+
+.today-action {
+  margin-top: 12px;
+}
+
+
+/* =========================================================
+   YELLOW BUTTONS / SURFACES
+   ========================================================= */
+
 .mantine-Button-root[data-color="yellow"][data-variant="filled"],
 .mantine-Button-root[data-color="brand"][data-variant="filled"],
 .mantine-Badge-root[data-color="yellow"][data-variant="filled"] {
   color: #101512 !important;
 }
+
 .mantine-Button-root[data-color="yellow"][data-variant="filled"] svg,
 .mantine-Button-root[data-color="brand"][data-variant="filled"] svg {
   color: #101512 !important;
+}
+
+
+/* =========================================================
+   DASHBOARD LABELS
+   ========================================================= */
+
+.black-label {
+  color: #000000 !important;
+}
+
+.black-alert,
+.black-alert .mantine-Alert-title,
+.black-alert .mantine-Alert-message {
+  color: #000000 !important;
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+  .auth-page {
+    padding: 16px;
+  }
+
+  .auth-shell {
+    min-height: 620px;
+
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(360px, 0.9fr);
+  }
+
+  .auth-visual {
+    min-height: 620px;
+  }
+
+  .auth-visual-copy {
+    inset: auto 32px 32px 32px;
+  }
+
+  .auth-form-inner {
+    padding: 40px 30px;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 640px) {
+
+  /* ---------- Auth ---------- */
+
+  .auth-page {
+    min-height: 100dvh;
+
+    padding: 0;
+
+    display: block;
+
+    background: #0b0f0c;
+  }
+
+  .auth-container {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+  }
+
+  .auth-shell {
+    width: 100%;
+    max-width: none;
+
+    min-height: 100dvh;
+
+    display: flex;
+    flex-direction: column;
+
+    border: 0;
+    border-radius: 0;
+
+    box-shadow: none;
+
+    background: #0b0f0c;
+  }
+
+  /*
+   * Mobile does NOT show the large desktop photo.
+   * It becomes a compact branded header instead.
+   */
+  .auth-visual {
+    min-height: auto;
+    height: auto;
+
+    padding: 20px;
+
+    background:
+      linear-gradient(
+        135deg,
+        #151c18,
+        #101512
+      );
+
+    display: block;
+  }
+
+  .auth-visual-image,
+  .auth-visual-overlay,
+  .auth-visual-copy {
+    display: none;
+  }
+
+  .auth-mobile-brand {
+    display: flex;
+
+    align-items: center;
+    gap: 12px;
+  }
+
+  .auth-form {
+    flex: 1;
+
+    min-height: 0;
+
+    display: block;
+
+    background: #0b0f0c;
+  }
+
+  .auth-form-inner {
+    width: 100%;
+    max-width: none;
+
+    margin: 0;
+
+    padding:
+      34px
+      20px
+      max(28px, env(safe-area-inset-bottom));
+  }
+
+  .auth-form .mantine-Title-root {
+    font-size: 28px;
+    line-height: 1.1;
+  }
+
+  .auth-form .mantine-TextInput-input,
+  .auth-form .mantine-PasswordInput-input {
+    min-height: 46px;
+  }
+
+  .auth-form .mantine-Button-root {
+    min-height: 48px;
+  }
+
+
+  /* ---------- Dashboard ---------- */
+
+  .dashboard .mantine-Container-root {
+    width: min(100% - 28px, 1040px);
+  }
+
+  .dashboard .mantine-AppShell-header {
+    height: 64px !important;
+  }
+
+  .dashboard .mantine-AppShell-header .mantine-Container-root {
+    width: calc(100% - 24px);
+  }
+
+  .dashboard .mantine-AppShell-header .mantine-Group-root {
+    gap: 4px;
+  }
+
+  .dashboard .mantine-AppShell-header .mantine-Button-root {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .dashboard-hero {
+    padding: 40px 0 48px;
+  }
+
+  .dashboard-hero h1 {
+    font-size: 48px;
+  }
+
+
+  /* ---------- Dashboard cards ---------- */
+
+  .day-card {
+    padding: 12px;
+  }
+
+  .stat-card {
+    padding: 16px;
+  }
+
+
+  /* ---------- Tabs ---------- */
+
+  .dashboard .mantine-Tabs-list {
+    width: 100%;
+
+    overflow-x: auto;
+
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .dashboard .mantine-Tabs-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .dashboard .mantine-Tabs-tab {
+    flex: 1 0 auto;
+    white-space: nowrap;
+  }
+
+
+  /* ---------- Training log ---------- */
+
+  .log-grid {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .log-grid-header,
+  .log-grid-row {
+    grid-template-columns:
+      42px
+      repeat(5, minmax(0, 1fr));
+
+    gap: 2px;
+  }
+
+  .log-grid-header {
+    padding: 0 0 8px;
+  }
+
+  .log-grid-row {
+    padding: 6px 0;
+  }
+
+  .log-dot {
+    width: 26px;
+    height: 26px;
+    min-width: 26px;
+  }
+}
+
+
+/* =========================================================
+   SMALL PHONES
+   ========================================================= */
+
+@media (max-width: 380px) {
+
+  .auth-visual {
+    padding: 16px;
+  }
+
+  .auth-form-inner {
+    padding:
+      28px
+      16px
+      max(24px, env(safe-area-inset-bottom));
+  }
+
+  .auth-form .mantine-Title-root {
+    font-size: 25px;
+  }
+
+  .dashboard .mantine-Container-root {
+    width: calc(100% - 20px);
+  }
+
+  .dashboard-hero {
+    padding-top: 32px;
+    padding-bottom: 40px;
+  }
+
+  .dashboard-hero h1 {
+    font-size: 42px;
+  }
 }
